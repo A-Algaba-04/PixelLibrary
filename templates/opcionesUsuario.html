@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Opciones de usuario</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+        <div id="container">
+            <div id="section">
+                <a href="/eliminarUsuario" id="botonEliminar"><div id="boton">Eliminar cuenta</div></a>
+                {% if error %}
+                <p>{{ error }}</p>
+                {% endif %}
+            </div>
+        </div>
+    <footer>
+        Creado por <a class="footelement" href="https://github.com/A-Algaba-04" target="_blank"> A-Algaba</a>
+        Vease tambien: <a href="/privacidad" class="footelement">Politica de privacidad</a>
+        <a href="/terminos" class="footelement">Terminos de uso</a>
+    </footer>
+</body>
+</html>

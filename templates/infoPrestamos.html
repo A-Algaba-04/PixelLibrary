@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informacion de los prestamos registrados</title>
+    <link rel="stylesheet" href="/static/css/stylesInfo.css">
+</head>
+<body>
+    
+            <header>
+            <h2>PixelLibrary</h2>
+            <nav>
+                <a href="/" class="navelement">Inicio</a>
+                <a href="/menuLibros" class="navelement">Libros</a>
+                <a href="/menuSocios" class="navelement">Socios</a>
+                <a href="/opcionesUsuario" class="navelement"><img src="/static/user-img.png" alt="imagen-usuario"></a>
+            </nav>
+        </header>
+
+        <div class="contenedor-tabla">
+            <h1>Informacion de los prestamos registrados</h1>
+            <table>
+                <thead>
+                    <tr>
+                        <th>
+                            codigo del prestamo
+                        </th>
+                        <th>
+                            email del socio
+                        </th>
+                        <th>
+                            isbn del libro
+                        </th>
+                        <th>
+                            fecha del prestamo
+                        </th>
+                        <th>
+                            fecha de devolucion prevista
+                        </th>
+                        <th>
+                            fecha de devolucion real
+                        </th>
+                        <th>
+                            estado
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for fila in datos %}
+                        <tr>
+                            <td>{{fila.codigo_prestamo}}</td>
+                            <td>{{fila.email_socio}}</td>
+                            <td>{{fila.isbn}}</td>
+                            <td>{{fila.fecha_prestamo}}</td>
+                            <td>{{fila.fecha_devolucion_prevista}}</td>
+                            <td>{{fila.fecha_devolucion_real}}</td>
+                            <td>{{fila.estado}}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+    <footer>
+        Creado por <a class="footelement" href="https://github.com/A-Algaba-04" target="_blank"> A-Algaba</a>
+        Vease tambien: <a href="/privacidad" class="footelement">Politica de privacidad</a>
+        <a href="/terminos" class="footelement">Terminos de uso</a>
+    </footer>
+
+</body>
+</html>

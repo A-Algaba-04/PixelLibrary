@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>informacion de los libros</title>
+        <link rel="stylesheet" href="/static/css/stylesInfo.css">
+    </head>
+    <body>
+
+        <header>
+            <h2>PixelLibrary</h2>
+            <nav>
+                <a href="/" class="navelement">inicio</a>
+                <a href="/menuSocios" class="navelement">Socios</a>
+                <a href="/menuPrestamos" class="navelement">Prestamos</a>
+                <a href="/opcionesUsuario" class="navelement"><img src="/static/user-img.png" alt="imagen-usuario"></a>
+            </nav>
+        </header>
+
+        <div class="contenedor-tabla">
+            <h1>Informacion de los libros registrados</h1>
+            <table>
+                <thead>
+                    <tr>
+                        <th>
+                            isbn
+                        </th>
+                        <th>
+                            titulo
+                        </th>
+                        <th>
+                            genero
+                        </th>
+                        <th>
+                            año de publicacion
+                        </th>
+                        <th>
+                            numero de paginas
+                        </th>
+                        <th>
+                            editorial
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for fila in datos %}
+                        <tr>
+                            <td>{{fila.isbn}}</td>
+                            <td>{{fila.titulo}}</td>
+                            <td>{{fila.genero}}</td>
+                            <td>{{fila.anio_publicacion}}</td>
+                            <td>{{fila.numero_paginas}}</td>
+                            <td>{{fila.editorial}}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+    <footer>
+        Creado por <a class="footelement" href="https://github.com/A-Algaba-04" target="_blank"> A-Algaba</a>
+        Vease tambien: <a href="/privacidad" class="footelement">Politica de privacidad</a>
+        <a href="/terminos" class="footelement">Terminos de uso</a>
+    </footer>
+
+    </body>
+</html>

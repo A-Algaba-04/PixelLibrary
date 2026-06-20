@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eliminar cuenta</title>
+    <link rel="stylesheet" href="/static/css/stylesRegistro.css">
+</head>
+<body>
+            <div id="container">
+            <div id="section">
+                <p>Importante: si eliminas tu cuenta, no volveras a recuperar los datos guardados, <br> tendrias que volver a crear otra cuenta y empezar de cero</p>
+                <form action="/eliminarUsuario" method="post" id="formulario">
+                    <!--dividir los elementos del formulario-->
+                    <div class="elemento">
+                        <label for="correoElectronico">correo electronico:</label>
+                        <input
+                            type="text"
+                            name="email"
+                            id="correoElectronico"
+                            placeholder="escribe tu correo electronico aqui"
+                            required="required">
+                        <label for="passwd">contraseña:</label>
+                        <input
+                            type="password"
+                            name="contrasenia"
+                            id="passwd"
+                            placeholder="escribe tu contraseña aqui"
+                            required="required">    
+                    </div>
+                </form>
+                <button type="submit" class="boton" form="formulario">Eliminar cuenta</button>
+                {% if error %}
+                <p>{{ error }}</p>
+                {% endif %}
+            </div>
+</body>
+</html>

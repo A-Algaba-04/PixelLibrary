@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title></title>
+        <link rel="stylesheet" href="/static/css/stylesMenu.css">
+    </head>
+    <body>
+
+        <header>
+            <h2>PixelLibrary</h2>
+            <nav>
+                <a href="/" class="navelement">Inicio</a>
+                <a href="/menuSocios" class="navelement">Socios</a>
+                <a href="/menuPrestamos" class="navelement">Prestamos</a>
+                <a href="/opcionesUsuario" class="navelement"><img src="/static/user-img.png" alt="imagen-usuario"></a>
+            </nav>
+        </header>
+
+        <div id="container">
+
+            <div id="info">
+
+                <aside id="sidebar">
+                    <p>Formulario para datos de autor</p>
+                    <a href="/infoLibros">
+                        <div class="boton">Datos Autor</div>
+                    </a>
+                    <p>formulario para datos de socios</p>
+                    <a href="/infoAutores">
+                        <div class="boton">Datos socios</div>
+                    </a>
+
+                    <p>Formulario para datos de prestamos</p>
+                    <a href="/infoAutores">
+                        <div class="boton">Datos prestamos</div>
+                    </a>
+
+                </aside>
+                <div id="section">
+                    <h2>Eliminar un libro que este registrado</h2>
+                    <br>
+                    <form action="/eliminarLibros" method="post" id="formulario">
+                        <!--dividir los elementos del formulario-->
+                        <div class="elemento">
+                            <label for="tituloLibro">isbn del libro:</label>
+                            <input
+                                type="text"
+                                name="eliminar"
+                                id="tituloLibro"
+                                placeholder="escribe el isbn del libro aqui"
+                                required="required">
+                        </div>
+                    </form>
+                    <!--botones del section-->
+                    <div id="cajaBotones">
+                        {% if error %}
+                            <p>{{ error }}</p>
+                        {% elif mensaje %}
+                            <p>{{ mensaje }}</p>
+                        {% endif %}
+                        <button class="boton" type="submit" form="formulario">Eliminar libro</button>
+
+                        <a href="/menuLibros">
+                            <div class="boton">Añadir libros</div>
+                        </a>
+
+                        <a href="/infoLibros">
+                            <div class="boton">Visualizar datos</div>
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    <footer>
+        Creado por <a class="footelement" href="https://github.com/A-Algaba-04" target="_blank"> A-Algaba</a>
+        Vease tambien: <a href="/privacidad" class="footelement">Politica de privacidad</a>
+        <a href="/terminos" class="footelement">Terminos de uso</a>
+    </footer>
+    </body>
+</html>

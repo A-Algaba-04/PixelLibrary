@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Menu de insercion de libros</title>
+        <link rel="stylesheet" href="/static/css/stylesMenu.css">
+    </head>
+    <body>
+
+<header>
+    <h2>PixelLibrary</h2>
+    <nav>
+        <a href="/" class="navelement">Inicio</a>
+        <a href="/menuSocios" class="navelement">Socios</a>
+        <a href="/menuPrestamos" class="navelement">Prestamos</a>
+        <a href="/opcionesUsuario" class="navelement"><img src="/static/user-img.png" alt="imagen-usuario"></a>
+    </nav>
+</header>
+
+<div id="container">
+
+    <div id="info">
+
+        <aside id="sidebar">
+            <p>Para gestionar los socios registrados, aqui:</p>
+            <a href="/menuSocios">
+                <div class="boton">Datos socios</div>
+            </a>
+
+            <p>Para gestionar los prestamos registrados, aqui:</p>
+            <a href="/menuPrestamos">
+                <div class="boton">Datos prestamos</div>
+            </a>
+
+        </aside>
+        
+        <div id="section">
+            <h2>Ingresar datos de un nuevo libro:</h2>
+            <br>
+            <form action="/menuLibros" method="post" id="formulario">
+                <!--dividir los elementos del formulario-->
+                <div class="elemento">
+                    <label for="isbnLibro">isbn del libro (max. 17 caracteres):</label>
+                    <input
+                        type="text"
+                        name="isbn"
+                        id="isbnLibro"
+                        placeholder="escribe el isbn del libro aqui"
+                        required="required">
+                    <label for="title">Titulo del libro:</label>
+                    <input
+                        type="text"
+                        name="titulos"
+                        id="title"
+                        placeholder="escribe el titulo del libro aqui"
+                        required="required">
+                    <label for="genero">Genero:</label>
+                    <input
+                        type="text"
+                        name="generos"
+                        id="genero"
+                        placeholder="escribe el genero del libro"
+                        required="required">
+                </div>
+
+                <!--segunda cajas de los elementos del formulario-->
+                <div class="elemento">
+                    <label for="anio_publicacion">Año de publicacion:</label>
+                    <input
+                        type="text"
+                        name="anio_publicaciones"
+                        id="anio_publicacion"
+                        placeholder="escribe el año de publicacion"
+                        required="required">
+                    <label for="num">Numero de paginas:</label>
+                    <input
+                        type="text"
+                        name="num_paginas"
+                        id="num"
+                        placeholder="escribe el numero de las paginas"
+                        required="required">
+                    <label for="editorial">Editorial:</label>
+                    <input
+                        type="text"
+                        name="editoriales"
+                        id="editorial"
+                        placeholder="escribe la editorial aqui"
+                        required="required">
+                    <label for="author">Autor:</label>
+                    <input
+                        type="text"
+                        placeholder="nombre y apellidos autor aqui"
+                        name="autores"
+                        id="author"
+                        required="required">
+                </div>
+            </form>
+            <!--botones del section-->
+            <div id="cajaBotones">
+                {% if error %}
+                    <p>{{ error }}</p>
+                {% elif mensaje %}
+                    <p>{{ mensaje }}</p>
+                {% endif %}
+                <button class="boton" type="submit" form="formulario">Subir datos</button>
+
+                <a href="/eliminarLibros">
+                    <div class="boton">Eliminar datos</div>
+                </a>
+
+                <a href="/infoLibros">
+                    <div class="boton">Visualizar datos</div>
+                </a>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+    <footer>
+        Creado por <a class="footelement" href="https://github.com/A-Algaba-04" target="_blank"> A-Algaba</a>
+        Vease tambien: <a href="/privacidad" class="footelement">Politica de privacidad</a>
+        <a href="/terminos" class="footelement">Terminos de uso</a>
+    </footer>
+</body>
+</html>

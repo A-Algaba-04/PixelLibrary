@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/static/css/stylesMenu.css">
+</head>
+<body>
+            <header>
+            <h2>PixelLibrary</h2>
+            <nav>
+                <a href="/" class="navelement">Inicio</a>
+                <a href="/menuLibros" class="navelement">Libros</a>
+                <a href="/menuSocios" class="navelement">Socios</a>
+                <a href="/opcionesUsuario" class="navelement"><img src="/static/user-img.png" alt="imagen-usuario"></a>
+            </nav>
+        </header>
+
+        <div id="container">
+
+            <div id="info">
+
+                <aside id="sidebar">
+                    <p>Para gestionar los libros registrados, aqui:</p>
+                    <a href="/menuLibros">
+                        <div class="boton">Datos libros</div>
+                    </a>
+
+                    <p>Para gestionar los socios registrados, aqui:</p>
+                    <a href="/menuSocios">
+                        <div class="boton">Datos socios</div>
+                    </a>
+                </aside>
+
+                <div id="section">
+                    <h2>Ingresar datos de un nuevo prestamo:</h2>
+                    <br>
+                    <form action="/actualizarPrestamos" method="post" id="formulario">
+                        <!--dividir los elementos del formulario-->
+                        <div class="elemento">
+                            <label for="codigoPrestamo">codigo del prestamo:</label>
+                            <input
+                                type="text"
+                                name="codigoPrestamos"
+                                id="codigoPrestamo"
+                                placeholder="escribe el codigo del prestamo aqui"
+                                required="required">
+                            <label for="fechaPrestamoReal">Fecha de entrega real:</label>
+                            <input
+                                type="text"
+                                name="fechaReal"
+                                id="fechaPrestamo"
+                                placeholder="(YYYY-MM-DD)"
+                                required="required">
+
+                            <label for="estadoPrestamo">Estado:</label>
+                            <select name="estadoPrestamos" id="estadoPrestamo">
+                                <option value="En prestamo">En prestamo</option>
+                                <option value="Devuelto">Devuelto</option>
+                            </select>
+                        </div>
+                    </form>
+                    <!--botones del section-->
+                    <div id="cajaBotones">
+                        {% if error %}
+                            <p>{{ error }}</p>
+                        {% elif mensaje %}
+                            <p>{{ mensaje }}</p>
+                        {% endif %}
+                        <button class="boton" type="submit" form="formulario">Subir datos</button>
+
+                        <a href="/eliminarPrestamos">
+                            <div class="boton">Eliminar datos</div>
+                        </a>
+
+                        <a href="/actualizarPrestamos">
+                            <div class="boton">Actualizar tipo prestamo</div>
+                        </a>
+
+                        <a href="/infoPrestamos">
+                            <div class="boton">Visualizar datos</div>
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    <footer>
+        Creado por <a class="footelement" href="https://github.com/A-Algaba-04" target="_blank"> A-Algaba</a>
+        Vease tambien: <a href="/privacidad" class="footelement">Politica de privacidad</a>
+        <a href="/terminos" class="footelement">Terminos de uso</a>
+    </footer>
+    </body>
+</body>
+</html>

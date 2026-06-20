@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu de insercion de socios</title>
+    <link rel="stylesheet" href="/static/css/stylesMenu.css">
+</head>
+<body>
+        <body>
+
+                <header>
+            <h2>PixelLibrary</h2>
+                <nav>
+                <a href="/" class="navelement">Inicio</a>
+                <a href="/menuLibros" class="navelement">Libros</a>
+                <a href="/menuPrestamos" class="navelement">Prestamos</a>
+                <a href="/opcionesUsuario" class="navelement"><img src="/static/user-img.png" alt="imagen-usuario"></a>
+        </nav>
+        </header>
+
+        <div id="container">
+
+
+            <div id="info">
+
+
+            <aside id="sidebar">
+                <p>Para gestionar los libros registrados, aqui:</p>
+                <a href="/menuLibros">
+                    <div class="boton">Datos libros</div>
+                </a>
+
+                <p>Para gestionar los prestamos registrados, aqui:</p>
+                <a href="/menuPrestamos">
+                    <div class="boton">Datos prestamos</div>
+                </a>
+
+            </aside>
+            <div id="section">
+                <h2>Ingresar datos de un nuevo socio:</h2>
+                <br>
+                <form action="/menuSocios" method="post" id="formulario">
+                    <!--dividir los elementos del formulario-->
+                    <div class="elemento">
+                        <label for="nombreSocio">Nombre del socio:</label>
+                        <input
+                            type="text"
+                            name="nombreSocios"
+                            id="nombreSocio"
+                            placeholder="escribe el nombre del socio aqui"
+                            required="required">
+                        <label for="apellidoSocio">Apellido del socio:</label>
+                        <input
+                            type="text"
+                            name="apellidosSocios"
+                            id="apellidoSocio"
+                            placeholder="escribe el apellido del socio aqui"
+                            required="required">
+                        <label for="emailSocio">Email del socio:</label>
+                        <input
+                            type="text"
+                            name="emailSocios"
+                            id="emailSocio"
+                            placeholder="escribe el email del socio aqui"
+                            required="required">
+                    </div>
+
+                    <!--segunda cajas de los elementos del formulario-->
+                    <div class="elemento">
+                        <label for="telefonoSocio">Telefono del socio:</label>
+                        <input
+                            type="text"
+                            name="telefonoSocios"
+                            id="telefonoSocio"
+                            placeholder="escribe el telefono  del socio aqui"
+                            required="required">
+                        <label for="fechaSocio">Fecha de registro del socio</label>
+                        <input
+                            type="text"
+                            name="fechaSocios"
+                            id="fechaSocio"
+                            placeholder="(YYYY-MM-DD)"
+                            required="required">
+                        <label for="ciudadSocio">Ciudad:</label>
+                        <input
+                            type="text"
+                            name="ciudadSocios"
+                            id="ciudadSocio"
+                            placeholder="escribe la ciudad  del socio aqui"
+                            required="required">
+                    </div>
+                </form>
+                <!--botones del section-->
+                <div id="cajaBotones">
+                {% if error %}
+                    <p>{{ error }}</p>
+                    {% elif mensaje %}
+                    <p>{{ mensaje }}</p>
+                {% endif %}
+                <button class="boton" type="submit" form="formulario">Subir datos</button>
+
+            <a href="/eliminarSocios">
+                <div class="boton">Eliminar datos</div>
+            </a>
+
+            <a href="/infoSocios">
+                <div class="boton">Visualizar datos</div>
+            </a>
+                </div>
+
+            </div>
+            </div>
+        </div>
+
+    <footer>
+        Creado por <a class="footelement" href="https://github.com/A-Algaba-04" target="_blank"> A-Algaba</a>
+        Vease tambien: <a href="/privacidad" class="footelement">Politica de privacidad</a>
+        <a href="/terminos" class="footelement">Terminos de uso</a>
+    </footer>
+    </body>
+</html>
+</body>
+</html>

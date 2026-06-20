@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Formulario para eliminar los socios registrados</title>
+        <link rel="stylesheet" href="/static/css/stylesMenu.css">
+    </head>
+    <body>
+
+        <header>
+            <h2>PixelLibrary</h2>
+            <nav>
+                <a href="/" class="navelement">Inicio</a>
+                <a href="/menuLibros" class="navelement">Libros</a>
+                <a href="/menuPrestamos" class="navelement">Prestamos</a>
+                <a href="/opcionesUsuario" class="navelement"><img src="/static/user-img.png" alt="imagen-usuario"></a>
+            </nav>
+        </header>
+
+        <div id="container">
+
+            <div id="info">
+
+                <aside id="sidebar">
+                    <p>Para gestionar los socios registrados, aqui:</p>
+                    <a href="/menuSocios">
+                        <div class="boton">Datos socios</div>
+                    </a>
+
+                    <p>Para gestionar los prestamos registrados, aqui:</p>
+                    <a href="/infoAutores">
+                        <div class="boton">Datos prestamos</div>
+                    </a>
+
+                </aside>
+
+                <div id="section">
+                    <h2>Eliminar un socio que este registrado</h2>
+                    <br>
+                    <form action="/eliminarSocios" method="post" id="formulario">
+                        <!--dividir los elementos del formulario-->
+                        <div class="elemento">
+                            <label for="emailSocio">email del socio:</label>
+                            <input
+                                type="text"
+                                name="eliminar"
+                                id="emailSocio"
+                                placeholder="escribe el email del socio aqui"
+                                required="required">
+                        </div>
+                    </form>
+                    <!--botones del section-->
+                    <div id="cajaBotones">
+                        {% if error %}
+                            <p>{{ error }}</p>
+                        {% elif mensaje %}
+                            <p>{{ mensaje }}</p>
+                        {% endif %}
+                        <button class="boton" type="submit" form="formulario">Eliminar socio</button>
+
+                        <a href="/menuLibros">
+                            <div class="boton">Añadir libros</div>
+                        </a>
+
+                        <a href="/infoSocios">
+                            <div class="boton">Visualizar datos</div>
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    <footer>
+        Creado por <a class="footelement" href="https://github.com/A-Algaba-04" target="_blank"> A-Algaba</a>
+        Vease tambien: <a href="/privacidad" class="footelement">Politica de privacidad</a>
+        <a href="/terminos" class="footelement">Terminos de uso</a>
+    </footer>
+    </body>
+</html>

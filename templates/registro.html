@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Formulario de registo para el usuario</title>
+        <link rel="stylesheet" href="/static/css/stylesRegistro.css">
+    </head>
+    <body>
+        <div id="container">
+            <div id="section">
+                <h2>Registrase:</h2>
+                <form action="/registro" method="post" id="formulario">
+                    <!--dividir los elementos del formulario-->
+                    <div class="elemento">
+                        <label for="correoElectronico">correo electronico:</label>
+                        <input
+                            type="text"
+                            name="email"
+                            id="correoElectronico"
+                            placeholder="escribe tu correo electronico aqui"
+                            required="required">
+                        <label for="passwd">contraseña:</label>
+                        <input
+                            type="password"
+                            name="contrasenia"
+                            id="passwd"
+                            placeholder="escribe tu contraseña aqui"
+                            required="required">
+                    </div>
+                </form>
+                <button type="submit" class="boton" form="formulario">Registrarse</button>
+                <a href="/login"><div type="submit" class="boton" form="formulario">Si tienes una cuenta inicia sesion aqui</div></a>
+                {% if error %}
+                <p>{{ error }}</p>
+                {% endif %}
+            </div>
+        </div>
+    <footer>
+        Creado por <a class="footelement" href="https://github.com/A-Algaba-04" target="_blank"> A-Algaba</a>
+        Vease tambien: <a href="/privacidad" class="footelement">Politica de privacidad</a>
+        <a href="/terminos" class="footelement">Terminos de uso</a>
+    </footer>
+    </body>
+</html>
